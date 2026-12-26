@@ -1,10 +1,10 @@
 import "./App.css";
+import Sidebar from "./components/Sidebar";
 
 function App() {
   return (
     <div className="app">
-      <h1>LifeOS</h1>
-      <p>Your personal life dashboard.</p>
+      <Sidebar/>
     </div>
   );
 }
