@@ -1,4 +1,28 @@
 
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #111827;
+    --bg-card: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
 /* =========================================
    1. GLOBAL RESET
 ========================================= */
@@ -20,6 +44,7 @@ button,
 input {
   font-family: inherit;
 }
+
 
 /* =========================================
    2. APP LAYOUT
@@ -298,6 +323,10 @@ input {
 
   gap: 22px;
   margin-bottom: 30px;
+}
+
+.stats-summary {
+  margin-top: 28px;
 }
 
 /* =========================================
@@ -707,6 +736,10 @@ input {
     gap: 12px;
   }
 
+  .stats-summary {
+    margin-top: 18px;
+  }
+
   /* Navbar */
 
   .navbar {
@@ -952,4 +985,80 @@ input {
   .timer-text h1 {
     font-size: 35px;
   }
+}
+
+
+/*toggle theme btn*/
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+  opacity: 0.8;
+}
+
+/* Theme-aware surfaces and copy. */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+body,
+.main-content {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sidebar,
+.navbar {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.stat-card,
+.habit-card,
+.activity-card,
+.pomodoro-card,
+.search-box,
+.theme-toggle {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.habit-item,
+.add-habit input,
+.timer-modes button {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+body,
+.search-box input,
+.add-habit input,
+.timer-text h1 {
+  color: var(--text-primary);
+}
+
+.navbar-date p,
+.menu-item,
+.sidebar-footer,
+.profile-info span,
+.stat-card-header p,
+.habit-header p,
+.activity-header p,
+.pomodoro-header p,
+.timer-text span {
+  color: var(--text-secondary);
+}
+
+.menu-item:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
 }

@@ -1,15 +1,9 @@
 import { useState } from "react"
 import {Plus, Trash2, Check} from "lucide-react"
+import { useHabits } from "../context/useHabits";
 
 function HabitList() {
-    const [habits, setHabits] = useState([
-        { id: 1, title: "Morning workout", completed: true },
-        { id: 2, title: "Read 20 pages", completed: true },
-        { id: 3, title: "Study programming", completed: false },
-        { id: 4, title: "Drink enough water", completed: false },
-        { id: 5, title: "Sleep on time", completed: false }
-    ]);
-
+    const { habits, addHabit: createHabit, deleteHabit, toggleHabit } = useHabits();
     const [newHabit, setNewHabit] = useState("");
 
     const completedCount = habits.filter(
@@ -20,33 +14,10 @@ function HabitList() {
 
     const progress = totalHabits ? (completedCount / habits.length) * 100 : 0;
 
-    function toggleHabit(id) {
-        setHabits(prevHabits => 
-            prevHabits.map(habit =>
-                habit.id === id ?
-                {...habit, completed: !habit.completed}
-                : habit
-            )
-        );
-    }
-
     function addHabit() {
         if(!newHabit.trim()) return;
-
-        const habit = {
-            id: Date.now(),
-            title: newHabit.trim(),
-            completed: false
-        };
-
-        setHabits(prevHabits => [...prevHabits, habit])
+        createHabit(newHabit.trim());
         setNewHabit("");
-    }
-
-    function deleteHabit(id) {
-        setHabits(prevHabits => 
-            prevHabits.filter(habit => habit.id !== id)
-        )
     }
 
     return (
@@ -75,19 +46,19 @@ function HabitList() {
                         <button
                             className={`habit-check ${habit.completed ? "checked": ""}`}
                             onClick={() => toggleHabit(habit.id)}
-                            aria-label={`Mark ${habit.title} as ${habit.completed ? "incomplete" : "complete"}`}
+                            aria-label={`Mark ${habit.name} as ${habit.completed ? "incomplete" : "complete"}`}
                         >
                             {habit.completed && <Check size={15} />}
                         </button>
 
                         <span className={habit.completed ? "completed" : ""}>
-                            {habit.title}
+                            {habit.name}
                         </span>
 
                         <button
                             className="delete-habit"
                             onClick={() => deleteHabit(habit.id)}
-                            aria-label={`Delete ${habit.title}`}
+                            aria-label={`Delete ${habit.name}`}
                         >
                             <Trash2 size={16}/>
                         </button>

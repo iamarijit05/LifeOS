@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import WeeklyActivity from "../components/weeklyActivity";
 import Pomodoro from "../components/Pomodoro";
+import Stats from "../components/Stats";
 
 function Dashboard() {
     return (
@@ -53,6 +54,7 @@ function Dashboard() {
             <HabitList/>
             <WeeklyActivity/>
             <Pomodoro/>
+            <Stats/>
         </div>
     )
 }
