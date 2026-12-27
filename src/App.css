@@ -1,4 +1,8 @@
 
+/* =========================================
+   1. GLOBAL RESET
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -9,16 +13,55 @@ body {
   background: #0f172a;
   color: #f8fafc;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* =========================================
+   2. APP LAYOUT
+========================================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 250px);
+  margin-left: 250px;
+  min-height: 100vh;
+  background: #0f172a;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
 
 .sidebar {
   width: 250px;
   height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+
   background: #111827;
   border-right: 1px solid #263244;
+
   padding: 25px 18px;
+
   display: flex;
   flex-direction: column;
+
+  overflow-y: auto;
+  z-index: 1000;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -33,8 +76,10 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 10px;
+
   display: grid;
   place-items: center;
+
   font-weight: bold;
   font-size: 20px;
 }
@@ -62,8 +107,10 @@ body {
   display: flex;
   align-items: center;
   gap: 13px;
+
   padding: 12px;
   border-radius: 9px;
+
   color: #94a3b8;
   cursor: pointer;
   transition: 0.2s;
@@ -82,14 +129,827 @@ body {
 .sidebar-footer {
   margin-top: auto;
   padding: 15px 10px;
+
   color: #94a3b8;
   font-size: 12px;
   line-height: 1.8;
+
   border-top: 1px solid #263244;
 }
 
-.app {
-  display: flex;
-  min-height: 100vh;
+/* =========================================
+   4. NAVBAR
+========================================= */
+
+.navbar {
+  height: 85px;
   width: 100%;
+  padding: 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #263244;
+  background: #111827;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-date span {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.navbar-date p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #1e293b;
+  padding: 11px 14px;
+  border-radius: 9px;
+
+  color: #94a3b8;
+  width: 240px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+  width: 100%;
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: #64748b;
+}
+
+.notification-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: #6366f1;
+  border-radius: 50%;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+
+  background: #6366f1;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  font-weight: bold;
+}
+
+.profile-info h4 {
+  font-size: 13px;
+}
+
+.profile-info span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* =========================================
+   5. PAGE CONTENT
+========================================= */
+
+.page-content {
+  padding: 35px;
+}
+
+.page-content p {
+  padding-top: 10px;
+}
+
+/* =========================================
+   6. DASHBOARD
+========================================= */
+
+.dashboard {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 35px;
+}
+
+.dashboard-heading {
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* =========================================
+   7. STATISTICS GRID
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+/* =========================================
+   8. STATISTIC CARDS
+========================================= */
+
+.stat-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+
+  padding: 22px;
+  min-width: 0;
+
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #6366f1;
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.stat-card-header p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.stat-icon {
+  color: #818cf8;
+  background: #312e81;
+
+  padding: 9px;
+  border-radius: 9px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   9. HABIT SECTION
+========================================= */
+
+.habit-card {
+  width: 100%;
+  min-width: 0;
+
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+
+  padding: 28px;
+  margin: 28px 0 0;
+}
+
+.habit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.habit-header h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.habit-header p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.habit-count {
+  color: #a5b4fc;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   10. HABIT PROGRESS BAR
+========================================= */
+
+.progress-bar {
+  width: 100%;
+  height: 7px;
+
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+
+  margin-bottom: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #6366f1;
+
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   11. HABIT LIST
+========================================= */
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0 8px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 17px 20px;
+
+  border-radius: 11px;
+  background: #172033;
+
+  transition: background 0.2s ease;
+}
+
+.habit-item:hover {
+  background: #202d43;
+}
+
+.habit-item span {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.habit-item span.completed {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+/* =========================================
+   12. HABIT CHECKBOX
+========================================= */
+
+.habit-check {
+  width: 23px;
+  height: 23px;
+
+  border: 1px solid #64748b;
+  border-radius: 7px;
+
+  background: transparent;
+  color: white;
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.habit-check.checked {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+/* =========================================
+   13. DELETE HABIT
+========================================= */
+
+.delete-habit {
+  background: transparent;
+  border: none;
+
+  color: #64748b;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.delete-habit:hover {
+  color: #ef4444;
+}
+
+/* =========================================
+   14. ADD HABIT
+========================================= */
+
+.add-habit {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.add-habit input {
+  flex: 1;
+  min-width: 0;
+
+  background: #172033;
+  border: 1px solid #334155;
+  border-radius: 8px;
+
+  padding: 12px;
+  color: white;
+  outline: none;
+}
+
+.add-habit input:focus {
+  border-color: #6366f1;
+}
+
+.add-habit button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  background: #6366f1;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 0 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.add-habit button:hover {
+  background: #4f46e5;
+}
+
+/* =========================================
+   15. WEEKLY ACTIVITY
+========================================= */
+
+.activity-card {
+  width: 100%;
+  min-width: 0;
+
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+
+  padding: 25px;
+  margin-top: 28px;
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.activity-header h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.activity-header p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.activity-header span {
+  background: #312e81;
+  color: #a5b4fc;
+
+  padding: 8px 12px;
+  border-radius: 7px;
+
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.chart-container {
+  width: 100%;
+  height: 260px;
+  min-width: 0;
+}
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =========================================
+   17. SMALL SCREEN RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+
+  .dashboard {
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .navbar-actions {
+    gap: 12px;
+  }
+
+  .search-box {
+    width: 150px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   18. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Sidebar */
+
+  .sidebar {
+    width: 70px;
+    padding: 20px 10px;
+  }
+
+  .logo {
+    justify-content: center;
+    margin-bottom: 35px;
+  }
+
+  .logo h2,
+  .menu-label,
+  .menu-item span,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 13px 8px;
+  }
+
+  /* Main Content */
+
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+  }
+
+  /* Dashboard */
+
+  .dashboard {
+    padding: 15px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  /* Statistics */
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Navbar */
+
+  .navbar {
+    height: 70px;
+    padding: 0 12px;
+  }
+
+  .navbar-date span {
+    font-size: 15px;
+  }
+
+  .navbar-date p {
+    font-size: 10px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  /* Habits */
+
+  .habit-card {
+    padding: 16px;
+    margin-top: 18px;
+  }
+
+  .habit-header {
+    gap: 10px;
+  }
+
+  .habit-header h2 {
+    font-size: 17px;
+  }
+
+  .habit-count {
+    font-size: 11px;
+  }
+
+  .habit-list {
+    padding: 0;
+    gap: 10px;
+  }
+
+  .habit-item {
+    padding: 13px;
+  }
+
+  .add-habit {
+    gap: 7px;
+  }
+
+  .add-habit button {
+    padding: 0 10px;
+  }
+
+  /* Weekly Activity */
+
+  .activity-card {
+    padding: 16px;
+    margin-top: 18px;
+  }
+
+  .activity-header h2 {
+    font-size: 17px;
+  }
+
+  .activity-header p {
+    font-size: 11px;
+  }
+
+  .chart-container {
+    height: 220px;
+  }
+
+}
+
+
+/* =========================================
+   POMODORO TIMER
+========================================= */
+
+.pomodoro-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 28px;
+  margin-top: 28px;
+}
+
+.pomodoro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pomodoro-header h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.pomodoro-header p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.session-count {
+  color: #a5b4fc;
+  font-size: 12px;
+}
+
+.timer-modes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.timer-modes button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  background: #172033;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.timer-modes button.selected {
+  background: #312e81;
+  color: #a5b4fc;
+  border-color: #6366f1;
+}
+
+.timer-display {
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.timer-circle {
+  width: 220px;
+  height: 220px;
+  position: relative;
+}
+
+.timer-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-circle circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.timer-track {
+  stroke: #334155;
+}
+
+.timer-progress {
+  stroke: #818cf8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s linear;
+}
+
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-text h1 {
+  font-size: 42px;
+  letter-spacing: 2px;
+}
+
+.timer-text span {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.reset-btn,
+.start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+}
+
+.reset-btn {
+  background: #334155;
+  color: white;
+  padding: 13px;
+}
+
+.start-btn {
+  background: #6366f1;
+  color: white;
+  padding: 13px 28px;
+  font-weight: 600;
+}
+
+.start-btn:hover {
+  background: #4f46e5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .pomodoro-card {
+    padding: 16px;
+    margin-top: 18px;
+  }
+
+  .timer-circle {
+    width: 190px;
+    height: 190px;
+  }
+
+  .timer-text h1 {
+    font-size: 35px;
+  }
 }
