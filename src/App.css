@@ -1062,3 +1062,60 @@ body,
   background: var(--bg-card);
   color: var(--text-primary);
 }
+
+
+
+.habit-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    margin: 22px 0 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+.habit-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.habit-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.habit-filters button {
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.habit-filters button.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.empty-habits {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--text-secondary);
+}
+
+.completed-text {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
